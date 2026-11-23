@@ -1,5 +1,5 @@
 # zsubmachinestudios.github.io
-zsubmachine studios is an independent game development studio dedicated to delivering high-quality, pure-gameplay experiences. We believe players should spend less time waiting and more time playing. By eliminating unnecessary bloat, our focus is on engineering ultra-optimized, lightweight games that deliver maximum performance, high-fidelity content, and instant action in the smallest download size possible.
+zsubmachine studios is an independent app , game development studio dedicated to delivering high-quality, no bloat development for quality user experiences. We engineer ultra-optimized, lightweight softwares maximum performance and instant action in the smallest download size possible.
 
 
 Made By : Divyansh Loshali ; 

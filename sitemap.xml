@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://zsubmachinestudios.github.io/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://zsubmachinestudios.github.io/divyansh%20loshali.jpg</image:loc><image:caption>Divyansh Loshali, founder of ZSubMachine Studios</image:caption></image:image>
+    <image:image><image:loc>https://zsubmachinestudios.github.io/divyansh%20loshali.jpeg</image:loc><image:caption>Divyansh Loshali, solo indie developer</image:caption></image:image>
+    <image:image><image:loc>https://zsubmachinestudios.github.io/divyansh%20loshali.png</image:loc><image:caption>Divyansh Loshali portrait</image:caption></image:image>
+    <image:image><image:loc>https://zsubmachinestudios.github.io/zsubmachine%20studios.jpg</image:loc><image:caption>ZSubMachine Studios logo</image:caption></image:image>
   </url>
 </urlset>

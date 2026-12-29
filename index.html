@@ -876,7 +876,10 @@
         <div class="tags"><span class="tag">FILES</span><span class="tag">No USB</span><span class="tag">offline</span><span class="tag">Remote access</span></div>
         <div class="foot">
           <span class="readout">v1 · ULTRA-LIGHT</span>
-          <div class="actions"><a class="deploy" href="https://lnkd.in/p/g7MTqpKQ" target="_blank" rel="noopener">LEARN MORE</a></div>
+          <div class="actions">
+            <a class="deploy" href="https://lnkd.in/p/g7MTqpKQ" target="_blank" rel="noopener">LEARN MORE</a>
+            <a class="deploy primary" href="https://github.com/zsubmachinestudios/file-manager" target="_blank" rel="noopener">TRY IT NOW</a>
+          </div>
         </div>
       </div>
       <a class="hit" href="https://lnkd.in/p/g7MTqpKQ" target="_blank" rel="noopener" aria-label="Open FILE Manager" tabindex="-1"></a>
@@ -913,7 +916,10 @@
         <div class="tags"><span class="tag">tools</span><span class="tag">remove bloatwares</span><span class="tag">offline</span><span class="tag">control</span></div>
         <div class="foot">
           <span class="readout">v1 · ULTRA-LIGHT</span>
-          <div class="actions"><a class="deploy" href="https://lnkd.in/p/gJS8Vf-u" target="_blank" rel="noopener">LEARN MORE</a></div>
+          <div class="actions">
+            <a class="deploy" href="https://lnkd.in/p/gJS8Vf-u" target="_blank" rel="noopener">LEARN MORE</a>
+            <a class="deploy primary" href="https://github.com/zsubmachinestudios/power-tools" target="_blank" rel="noopener">TRY IT NOW</a>
+          </div>
         </div>
       </div>
       <a class="hit" href="https://lnkd.in/p/gJS8Vf-u" target="_blank" rel="noopener" aria-label="Open Power TOOLS" tabindex="-1"></a>
@@ -992,9 +998,9 @@
 /* =====================================================================
    PRODUCT CATALOG  — this is your "def boxfun(...)" system.
    ---------------------------------------------------------------------
-   Keep these arrays in the same order as the server-rendered cards in the
-   HTML grids above. When adding a product, update its HTML card and the
-   matching structured-data entry as well. Arrays drive counts and filtering.
+   These arrays are the source of truth for rendered product cards.
+   The HTML cards above are a no-JavaScript fallback; when this script runs,
+   each grid is rebuilt from its array. Arrays also drive counts and filtering.
 
    Fields (only title + img + links are required):
      title    : "Name"
@@ -1099,7 +1105,7 @@ const SOFTWARES = [
     tags:["FILES","No USB","offline","Remote access"],
     readout:"v1 · ULTRA-LIGHT",
     links:[{label:"LEARN MORE", url:"https://lnkd.in/p/g7MTqpKQ", icon:"linkedin"},
-           {label:"Try it out", url:"https://github.com/zsubmachinestudios/file-manager", icon:"github", primary:true]
+           {label:"TRY IT NOW", url:"https://github.com/zsubmachinestudios/file-manager", icon:"github", primary:true}]
   },
   {
     title:"Utility tools !",
@@ -1109,7 +1115,7 @@ const SOFTWARES = [
     tags:["utility tools","offline","FREE AND LITE"],
     readout:"Experimental",
     links:[{label:"LEARN MORE", url:"https://lnkd.in/p/comming-soon!", icon:"linkedin"},
-           {label:"Try it out", url:"https://github.com/zsubmachinestudios?tab=repositories", icon:"github", primary:true]
+           {label:"TRY IT NOW", url:"https://github.com/zsubmachinestudios?tab=repositories", icon:"github", primary:true}]
   },
   {
     title:"Notes KB",
@@ -1129,7 +1135,7 @@ const SOFTWARES = [
     tags:["tools","remove bloatwares","offline","control"],
     readout:"v1 · ULTRA-LIGHT",
     links:[{label:"LEARN MORE", url:"https://lnkd.in/p/gJS8Vf-u", icon:"linkedin"},
-           {label:"Try it out", url:"https://github.com/zsubmachinestudios/power-tools", icon:"github", primary:true]
+           {label:"TRY IT NOW", url:"https://github.com/zsubmachinestudios/power-tools", icon:"github", primary:true}]
   }
 ];
 
@@ -1178,29 +1184,7 @@ function boxfun(p, kind){            // kind = "game" | "software"
 
 function renderGrid(gridId, list, kind){
   const grid = document.getElementById(gridId);
-  const cards = [...grid.querySelectorAll('.card')];
-  if (cards.length) {
-    cards.forEach((card, index) => {
-      const p = list[index];
-      if (!p) return;
-      card.classList.add('reveal');
-      card.classList.toggle('sw', kind === 'software');
-      card.dataset.kind = kind;
-      card.dataset.search = [p.title, p.desc, ...(p.tags||[]), p.platform, p.status].join(' ').toLowerCase();
-      const cover = card.querySelector('.cover'), img = cover.querySelector('img');
-      if (img) {
-        img.addEventListener('load', () => cover.classList.add('loaded'));
-        img.addEventListener('error', () => { cover.classList.add('loaded','failed'); img.remove(); });
-        if (img.complete) {
-          if (img.naturalWidth) cover.classList.add('loaded');
-          else { cover.classList.add('loaded','failed'); img.remove(); }
-        }
-      }
-    });
-    list.slice(cards.length).forEach(p => grid.appendChild(boxfun(p, kind)));
-  } else {
-    list.forEach(p => grid.appendChild(boxfun(p, kind)));
-  }
+  grid.replaceChildren(...list.map(p => boxfun(p, kind)));
   const empty = document.createElement('div');
   empty.className = 'empty'; empty.hidden = true; empty.textContent = '// no matches — try another keyword';
   grid.appendChild(empty);
